@@ -1,0 +1,175 @@
+:root {
+  --bg-color: #f3f6fa;
+  --card-bg: #fff;
+  --text-color: #222;
+  --accent: #4CAF50;
+  --secondary: #e74c3c;
+}
+
+body.dark {
+  --bg-color: #181818;
+  --card-bg: #242424;
+  --text-color: #eee;
+  --accent: #00c853;
+  --secondary: #ff5252;
+}
+
+/* ====== Layout ====== */
+body {
+  background: var(--bg-color);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100vh;
+  padding-top: 50px;
+  color: var(--text-color);
+  transition: 0.4s;
+}
+
+.container {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  padding: 25px;
+  width: 400px;
+  transition: 0.4s;
+}
+
+/* ====== Cabeçalho ====== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#themeToggle {
+  background: none;
+  border: none;
+  font-size: 1.4em;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: 0.3s;
+}
+#themeToggle:hover { transform: rotate(20deg); }
+
+/* ====== Controles ====== */
+.controls {
+  display: flex;
+  margin: 20px 0;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+#taskInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 4px var(--accent);
+}
+
+#addBtn {
+  margin-left: 8px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#addBtn:hover {
+  background: #45a049;
+  transform: scale(1.05);
+}
+
+/* ====== Filtros ====== */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.filter-btn {
+  flex: 1;
+  margin: 0 4px;
+  border: none;
+  background: #ddd;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: white;
+}
+body.dark .filter-btn {
+  background: #333;
+}
+
+/* ====== Lista ====== */
+ul {
+  list-style: none;
+  margin-top: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+li {
+  background: rgba(0,0,0,0.05);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+  transition: 0.3s;
+}
+body.dark li {
+  background: rgba(255,255,255,0.1);
+}
+li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ====== Botão excluir ====== */
+.delete-btn {
+  background: var(--secondary);
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 5px 8px;
+  transition: 0.3s;
+}
+.delete-btn:hover {
+  transform: scale(1.1);
+  background: crimson;
+}
+
+/* ====== Busca ====== */
+#searchInput {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  outline: none;
+}
+#searchInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 4px var(--accent);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
